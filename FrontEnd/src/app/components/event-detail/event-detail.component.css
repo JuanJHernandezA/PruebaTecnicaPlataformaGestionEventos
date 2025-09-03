@@ -1,0 +1,199 @@
+.event-detail-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.back-button {
+  margin-bottom: 20px;
+}
+
+.event-header {
+  margin-bottom: 30px;
+}
+
+.event-title {
+  color: #1976d2;
+  margin-bottom: 10px;
+}
+
+.event-description {
+  color: #666;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #555;
+}
+
+.meta-item mat-icon {
+  color: #1976d2;
+}
+
+.event-actions {
+  margin-bottom: 30px;
+}
+
+.ponencias-section {
+  margin-bottom: 30px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  color: #333;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.ponencia-form-card {
+  margin-bottom: 30px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.form-field {
+  width: 100%;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.ponencias-content {
+  margin-top: 20px;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 40px;
+  color: #666;
+}
+
+.no-ponencias {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 40px;
+  color: #666;
+  text-align: center;
+}
+
+.no-ponencias mat-icon {
+  font-size: 48px;
+  color: #ccc;
+}
+
+.ponencias-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ponencia-card {
+  border-left: 4px solid #1976d2;
+}
+
+.ponencia-card mat-card-header {
+  margin-bottom: 15px;
+}
+
+.ponencia-card mat-card-title {
+  color: #333;
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+}
+
+.ponencia-card mat-card-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #666;
+}
+
+.ponencia-details {
+  margin-bottom: 20px;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: #555;
+}
+
+.detail-item mat-icon {
+  color: #1976d2;
+  font-size: 18px;
+}
+
+.ponencia-card mat-card-actions {
+  display: flex;
+  gap: 10px;
+  padding: 16px;
+}
+
+.no-event {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 40px;
+  color: #666;
+  text-align: center;
+}
+
+.no-event mat-icon {
+  font-size: 48px;
+  color: #ccc;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .event-meta {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+}

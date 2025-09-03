@@ -1,0 +1,138 @@
+.event-modal-container {
+  min-width: 500px;
+  max-width: 600px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.modal-header h2 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #1976d2;
+}
+
+.close-button {
+  color: #666;
+}
+
+.close-button:hover {
+  background-color: #f5f5f5;
+}
+
+.modal-content {
+  padding: 24px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.event-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.form-field {
+  flex: 1;
+}
+
+.form-field.full-width {
+  width: 100%;
+}
+
+.form-field mat-label {
+  color: #333;
+}
+
+.form-field input,
+.form-field textarea {
+  font-size: 14px;
+}
+
+.form-field .mat-mdc-form-field-subscript-wrapper {
+  height: 0;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid #e0e0e0;
+  background-color: #fafafa;
+}
+
+.modal-actions button {
+  min-width: 100px;
+}
+
+.modal-actions button[type="submit"] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+  .event-modal-container {
+    min-width: 90vw;
+    max-width: 95vw;
+  }
+  
+  .form-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .modal-content {
+    padding: 16px;
+  }
+  
+  .modal-actions {
+    padding: 16px;
+    flex-direction: column;
+  }
+  
+  .modal-actions button {
+    width: 100%;
+  }
+}
+
+/* Animation for modal */
+.event-modal-container {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Error states */
+.form-field.mat-mdc-form-field.mat-form-field-invalid .mat-mdc-form-field-focus-overlay {
+  background-color: rgba(244, 67, 54, 0.1);
+}
+
+/* Success states */
+.form-field.mat-mdc-form-field.mat-form-field-valid .mat-mdc-form-field-focus-overlay {
+  background-color: rgba(76, 175, 80, 0.1);
+}

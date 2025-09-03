@@ -1,0 +1,124 @@
+<div class="events-container">
+  <!-- Header -->
+  <div class="header">
+    <h1>Plataforma de Gestión de Eventos</h1>
+    <p>Gestiona y crea eventos con facilidad</p>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="action-buttons">
+    <button
+      mat-raised-button
+      color="primary"
+      (click)="openCreateEventModal()"
+      class="create-btn">
+      <mat-icon>add</mat-icon>
+      Crear Nuevo Evento
+    </button>
+  </div>
+
+  <!-- Events List -->
+  <div class="events-section">
+    <h2>Eventos</h2>
+
+    <div *ngIf="loading" class="loading">
+      <mat-spinner diameter="40"></mat-spinner>
+      <p>{{ loadingMessage || 'Cargando eventos...' }}</p>
+    </div>
+
+    <div *ngIf="!loading && events.length === 0" class="no-events">
+      <mat-icon>event_busy</mat-icon>
+      <p>No se encontraron eventos. ¡Crea tu primer evento!</p>
+    </div>
+
+    <div class="events-grid" *ngIf="!loading && events.length > 0">
+      <mat-card *ngFor="let event of getEventsPaginados()" class="event-card">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>event</mat-icon>
+            {{ event.nombre }}
+          </mat-card-title>
+          <mat-card-subtitle>
+            <mat-icon>schedule</mat-icon>
+            {{ formatDate(event.fecha_inicio) }}
+          </mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+          <p class="event-description">{{ event.descripcion || 'Sin descripción' }}</p>
+
+          <div class="event-details">
+            <div class="detail-item">
+              <mat-icon>schedule</mat-icon>
+              <span>Inicio: {{ formatDate(event.fecha_inicio) }}</span>
+            </div>
+
+            <div class="detail-item">
+              <mat-icon>schedule</mat-icon>
+              <span>Fin: {{ formatDate(event.fecha_fin) }}</span>
+            </div>
+
+            <div class="detail-item">
+              <mat-icon>access_time</mat-icon>
+              <span>Duración: {{ getDuracionEvento(event.fecha_inicio, event.fecha_fin) }}</span>
+            </div>
+          </div>
+
+          <mat-divider class="divider"></mat-divider>
+
+          <div class="event-meta">
+            <mat-chip-set>
+              <mat-chip color="primary" variant="outlined">
+                <mat-icon>event</mat-icon>
+                Evento
+              </mat-chip>
+              <mat-chip color="accent" variant="outlined">
+                {{ isEventFuture(event.fecha_inicio) ? 'Próximo' : 'Pasado' }}
+              </mat-chip>
+            </mat-chip-set>
+          </div>
+        </mat-card-content>
+
+        <mat-card-actions>
+          <button
+            mat-button
+            color="primary"
+            (click)="viewPonencias(event)"
+            [matTooltip]="'Ver ponencias'">
+            <mat-icon>list</mat-icon>
+            Ponencias
+          </button>
+          <button
+            mat-button
+            color="accent"
+            (click)="openEditEventModal(event)"
+            [matTooltip]="'Editar evento'">
+            <mat-icon>edit</mat-icon>
+            Editar
+          </button>
+          <button
+            mat-button
+            color="warn"
+            (click)="deleteEvent(event.id!)"
+            class="delete-btn"
+            [matTooltip]="'Eliminar evento'">
+            <mat-icon>delete</mat-icon>
+            Eliminar
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+
+    <!-- Paginación -->
+    <mat-paginator 
+      *ngIf="!loading && events.length > 0"
+      [length]="totalEvents"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="pageSizeOptions"
+      [pageIndex]="currentPage"
+      (page)="onPageChange($event)"
+      showFirstLastButtons
+      aria-label="Seleccionar página de eventos">
+    </mat-paginator>
+  </div>
+</div>
